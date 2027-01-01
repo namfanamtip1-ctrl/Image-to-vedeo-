@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <title>FrameMotion - Image to Video</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FrameMotion home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>FrameMotion</span>
+      </a>
+      <nav class="top-actions" aria-label="Main actions">
+        <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+        <button class="new-project" id="newProjectButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          New project
+        </button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="panel editor-panel" aria-labelledby="editorTitle">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CREATE</p><h1 id="editorTitle">Image to Video</h1></div>
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <div class="upload-empty" id="uploadEmpty">
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+            </div>
+            <strong>Drop an image here</strong><span>or click to browse</span>
+            <small>PNG, JPG or WEBP · up to 20 MB</small>
+          </div>
+          <img id="sourcePreview" alt="" hidden />
+          <button class="remove-image" id="removeImage" type="button" aria-label="Remove image" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="field">
+          <label for="promptInput">Describe motion <span>Optional</span></label>
+          <textarea id="promptInput" rows="3" placeholder="e.g. camera slowly zooms in, gentle parallax..."></textarea>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="durationSelect">Duration</label>
+            <div class="select-wrap">
+              <select id="durationSelect">
+                <option value="3">3 seconds</option><option value="5" selected>5 seconds</option>
+                <option value="8">8 seconds</option><option value="12">12 seconds</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="motionSelect">Motion</label>
+            <div class="select-wrap">
+              <select id="motionSelect">
+                <option value="zoom-in" selected>Slow zoom in</option><option value="zoom-out">Slow zoom out</option>
+                <option value="pan-right">Pan right</option><option value="pan-left">Pan left</option>
+                <option value="float">Gentle float</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <fieldset class="ratio-field">
+          <legend>Aspect ratio</legend>
+          <div class="ratio-options">
+            <label><input type="radio" name="ratio" value="16:9" checked /><span class="ratio-icon wide"></span><span>16:9</span></label>
+            <label><input type="radio" name="ratio" value="1:1" /><span class="ratio-icon square"></span><span>1:1</span></label>
+            <label><input type="radio" name="ratio" value="9:16" /><span class="ratio-icon portrait"></span><span>9:16</span></label>
+          </div>
+        </fieldset>
+        <button class="generate-button" id="generateButton" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-1.5 6.5L5 10l6.5 1.5L13 18l1.5-6.5L21 10l-6.5-1.5L13 2Z"/></svg>
+          Generate video
+        </button>
+      </section>
+      <section class="panel preview-panel" aria-labelledby="previewTitle">
+        <div class="preview-heading">
+          <div><p class="eyebrow">PREVIEW</p><h2 id="previewTitle">Your video</h2></div>
+          <span class="status" id="statusBadge">Ready</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="previewCanvas" width="1280" height="720"></canvas>
+          <div class="canvas-placeholder" id="canvasPlaceholder">
+            <div class="placeholder-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="play-mark"></span></div>
+            <strong>Your preview will appear here</strong>
+          </div>
+          <video id="resultVideo" controls hidden></video>
+          <div class="render-progress" id="renderProgress" hidden>
+            <div class="progress-ring"></div><strong id="progressText">Rendering 0%</strong>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <button class="download-button" id="downloadButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg>
+            Download video
+          </button>
+        </div>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
